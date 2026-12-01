@@ -50,6 +50,7 @@ export interface Student {
   id: string;
   name: string;
   topic: string;
+  note?: string;
   type: 'PhD' | 'Masters' | 'Undergrad';
 }
 

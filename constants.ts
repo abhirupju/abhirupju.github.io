@@ -288,6 +288,20 @@ export const STUDENTS: Student[] = [
     topic: "Efficient ways to keep Speech models updated",
     type: "PhD"
   },
+  {
+    id: "s3",
+    name: "Reza Paki",
+    topic: "Continual learning in financial time series",
+    note: "Co-supervised with Dr. Leandro Minku",
+    type: "PhD"
+  },
+  {
+    id: "s4",
+    name: "Ben Au-Yeung",
+    topic: "Investigating driving behavior in early Alzheimer's",
+    note: "University of East Anglia; co-supervised with Michael Hornberger (University of Southampton)",
+    type: "PhD"
+  },
 ];
 
 export const BLOGS: Blog[] = [

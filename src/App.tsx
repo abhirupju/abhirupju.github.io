@@ -379,6 +379,10 @@ export default function App() {
               {/* Left Column: Hero / Profile (8 cols) */}
               <section id="home" className={`lg:col-span-8 flex flex-col justify-center rounded-3xl p-8 md:p-12 bg-gradient-to-br ${s.heroGradient}`}>
                 <div className="space-y-8 text-center md:text-left">
+                  <p className="text-sm opacity-90">
+                    <span className="font-semibold">New:</span> open slides, notes and labs on{' '}
+                    <a href="/agentic-se/" className={`font-medium hover:underline ${s.accent}`}>Agentic Software Engineering</a>, from my MSc module Building Usable Software.
+                  </p>
                   <div className="flex flex-col md:flex-row items-start gap-8">
                     <div className="relative shrink-0 mx-auto md:mx-0">
                         <img 
@@ -526,6 +530,7 @@ export default function App() {
                        <div>
                           <h4 className="font-bold text-lg">{student.name}</h4>
                           <p className="text-sm opacity-70 italic">({student.topic})</p>
+                          {student.note && <p className="text-sm opacity-70">{student.note}</p>}
                        </div>
                     </div>
                   ))}
@@ -545,7 +550,7 @@ export default function App() {
                      <div className="space-y-4">
                        <div className="flex justify-between items-start">
                           <div>
-                            <h4 className="text-lg font-bold">2023–2020 — University of Cambridge</h4>
+                            <h4 className="text-lg font-bold">2020–2023 — University of Cambridge</h4>
                             <p className="opacity-70 text-sm">Senior Research Associate under Prof. Cecilia Mascolo</p>
                           </div>
                           <span className={`px-3 py-1 text-xs rounded-full ${theme === ThemeType.CYBER ? 'bg-slate-800' : 'bg-gray-100'}`}>Research</span>
@@ -638,8 +643,9 @@ export default function App() {
                      </div>
                      <div className="border-t border-gray-100 dark:border-slate-800 pt-4 flex justify-between items-start">
                         <div>
-                          <h4 className="text-lg font-bold">Building Usable Systems</h4>
-                          <p className="opacity-70 text-sm">A MSc module. Teaching software engineering.</p>
+                          <h4 className="text-lg font-bold">Building Usable Software (BUS)</h4>
+                          <p className="opacity-70 text-sm">A MSc module, offered in the January term. Teaching software engineering.</p>
+                          <a href="/agentic-se/" className={`inline-block mt-2 text-sm font-medium hover:underline ${s.accent}`}>Course website: Agentic Software Engineering →</a>
                         </div>
                         <span className={`px-3 py-1 text-xs rounded-full ${theme === ThemeType.CYBER ? 'bg-slate-800' : 'bg-gray-100'}`}>Graduate</span>
                      </div>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic Software Engineering</title>
+<meta name="description" content="Open slides, notes and labs on agentic software engineering, from the Building Usable Software (BUS) module at the University of Birmingham.">
+<meta name="author" content="Abhirup Ghosh">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f1f5f9; --bg-top:#e0e7ff; --card:#ffffff; --text:#111827; --muted:#4b5563; --line:#e5e7eb;
+          --accent:#2563eb; --accent-soft:#eff6ff; --accent-text:#1d4ed8; --pill:#111827; --pill-text:#ffffff;
+          --nav:rgba(255,255,255,0.85); --lab-bg:#f0fdf4; --lab-text:#15803d; --shadow:0 1px 2px rgba(15,23,42,.05), 0 8px 24px rgba(15,23,42,.06); }
+  [data-theme="dark"] { --bg:#0b1120; --bg-top:#172554; --card:#111827; --text:#e5e7eb; --muted:#9ca3af; --line:#1f2937;
+          --accent:#60a5fa; --accent-soft:#172554; --accent-text:#93c5fd; --pill:#e5e7eb; --pill-text:#111827;
+          --nav:rgba(17,24,39,0.85); --lab-bg:#052e16; --lab-text:#86efac; --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3); }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--text); background:linear-gradient(180deg, var(--bg-top) 0, var(--bg) 420px) no-repeat, var(--bg);
+         font:16px/1.65 Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; transition:background-color .2s, color .2s; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  nav.top { position:sticky; top:0; z-index:10; background:var(--nav); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  nav.top .in { max-width:1120px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:20px; }
+  nav.top .home { font-weight:700; color:var(--text); }
+  nav.top .links { display:flex; gap:16px; font-size:14px; flex:1; flex-wrap:wrap; }
+  nav.top .links a { color:var(--muted); }
+  .pill { display:inline-flex; align-items:center; gap:6px; border:0; border-radius:999px; padding:7px 14px;
+          background:var(--pill); color:var(--pill-text); font:500 13px Inter, sans-serif; cursor:pointer; text-decoration:none; }
+  .pill:hover { opacity:.85; text-decoration:none; }
+  #theme { margin-left:auto; }
+  main { max-width:1120px; margin:0 auto; padding:28px 16px 64px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:28px; margin-bottom:24px; }
+  .hero { background:linear-gradient(135deg, var(--accent-soft), var(--card) 70%); }
+  h1 { font-size:40px; line-height:1.15; margin:0 0 14px; letter-spacing:-0.02em; }
+  h2 { font-size:20px; margin:0 0 12px; }
+  p { margin:0 0 12px; max-width:780px; } ul { margin:0; padding-left:20px; max-width:780px; }
+  .tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .tag { background:var(--accent-soft); color:var(--accent-text); border-radius:999px; padding:4px 12px; font-size:13px; font-weight:500; }
+  .muted { color:var(--muted); font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:24px; }
+  .grid .card { margin-bottom:0; }
+  .table-wrap { overflow-x:auto; margin-top:16px; border:1px solid var(--line); border-radius:12px; }
+  table { border-collapse:collapse; width:100%; min-width:720px; font-size:14px; }
+  th, td { text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--line); }
+  thead th { background:var(--pill); color:var(--pill-text); font-weight:600; }
+  tr.part th { background:var(--accent-soft); color:var(--accent-text); font-size:14px; }
+  td.num { color:var(--muted); width:32px; } td.topic { font-weight:600; width:210px; }
+  td.sub { color:var(--muted); } td.links { white-space:nowrap; width:76px; }
+  tr.lab td { background:var(--lab-bg); } tr.lab td.num { color:var(--lab-text); font-weight:600; }
+  .soon { display:inline-block; font-size:12px; color:var(--muted); border:1px dashed var(--line); border-radius:999px; padding:1px 8px; }
+  .cols { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:12px; }
+  .chip { border:1px solid var(--line); background:transparent; color:var(--muted); border-radius:999px; padding:4px 12px; font:500 13px Inter, sans-serif; cursor:pointer; }
+  .chip[aria-pressed="true"] { background:var(--accent-soft); color:var(--accent-text); border-color:transparent; }
+  table.hide-sub .sub, table.hide-slides .c-slides, table.hide-notes .c-notes, table.hide-slides.hide-notes .c-lab { display:none; }
+  @media (max-width:700px) {
+    table { min-width:0; font-size:13.5px; }
+    th, td { padding:8px; }
+    td.topic { width:auto; }
+    td.num, th.c-num { width:28px; padding-right:4px; }
+  }
+  .contact { text-align:center; } .contact p { margin-left:auto; margin-right:auto; }
+  .contact .actions { display:flex; gap:10px; justify-content:center; margin-top:16px; }
+  footer { text-align:center; color:var(--muted); font-size:13px; padding:8px 16px 40px; }
+  @media (max-width:640px) { h1 { font-size:30px; } .card { padding:20px; } nav.top .links { display:none; } }
+</style>
+</head>
+<body>
+<nav class="top"><div class="in">
+  <a class="home" href="https://abhirupju.github.io/">Abhirup Ghosh</a>
+  <div class="links"><a href="#about">About</a><a href="#contents">Contents</a><a href="#labs">Labs</a><a href="#contact">Contact</a></div>
+  <button id="theme" class="pill" type="button" aria-label="Switch between day and night mode">Night</button>
+</div></nav>
+
+<main>
+
+<section id="about" class="card hero">
+  <h1>Agentic Software Engineering</h1>
+  <p>Agentic software engineering is the craft of building reliable software around large language models that plan, call tools and act, and of using such agents to build software. This site shares the slides, notes and labs I teach in <strong>Building Usable Software (BUS)</strong>, a University of Birmingham module offered in the January term, with anyone who wants to learn.</p>
+</section>
+
+<div class="grid" style="margin-bottom:24px">
+  <section class="card"><h2>BUS students</h2><p>The same slides and labs are on Canvas, together with quizzes and assessment details, which are not published here.</p></section>
+  <section class="card"><h2>Everyone else</h2><p>The topics build on each other, so start from the top if the subject is new to you. Basic Python is enough; no machine-learning background is assumed.</p></section>
+</div>
+
+<section id="contents" class="card">
+  <h2>Contents</h2>
+  <p class="muted">Topics are linked as the slides are finalised during the term. "Soon" marks material not yet published.</p>
+  <div class="cols" role="group" aria-label="Columns to show"><span class="muted">Show columns:</span><button type="button" class="chip" data-col="sub" aria-pressed="true">Sub-topics</button><button type="button" class="chip" data-col="slides" aria-pressed="true">Slides</button><button type="button" class="chip" data-col="notes" aria-pressed="true">Notes</button></div>
+  <div class="table-wrap"><table id="toc">
+  <thead><tr><th class="c-num">#</th><th class="c-topic">Topic</th><th class="sub">Sub-topics</th><th class="c-slides">Slides</th><th class="c-notes">Notes</th></tr></thead>
+  <tbody>
+  <!-- Part I -->
+  <tr class="part"><th colspan="5">Part I · Foundations</th></tr>
+  <tr id="t1"><td class="num">1</td><td class="topic">Introduction to agentic engineering</td><td class="sub">From vibe coding to agentic engineering · from a model to a system · the parts of an agent · workflows vs agents · the capability–reliability gap · the running example</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
+  <tr id="t2"><td class="num">2</td><td class="topic">Large language models for engineers</td><td class="sub">Tokens and generation · sampling · the Transformer and attention · the context window · training: pretraining to assistant, reasoning and tool use · inference cost and the KV cache · reasoning models · large and small models · hallucination</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
+  <tr id="t3"><td class="num">3</td><td class="topic">APIs for software and agents</td><td class="sub">Clients, servers and resources · HTTP · REST principles · methods and idempotency · status codes · authentication · designing REST APIs · OpenAPI · the model as a web API · stateless conversations</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
+  <tr id="t4"><td class="num">4</td><td class="topic">Prompt engineering</td><td class="sub">Instructions, roles and system prompts · zero-shot and few-shot · chain of thought and its cost · self-consistency and self-checking · decomposition and chaining · prompt optimisation and DSPy · background context · structured output and constrained decoding</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
+  <tr class="lab"><td class="num">Lab</td><td class="topic">Lab: Setting up Ollama and prompt engineering</td><td class="sub">Running a small open model with Ollama in Colab · prompt engineering in practice</td><td class="links c-lab" colspan="2">Lab sheet: <span class="soon">Soon</span></td></tr>
+  <tr id="t5"><td class="num">5</td><td class="topic">Retrieval-augmented generation</td><td class="sub">Why retrieval · chunking · embeddings and similarity · storing and searching · grounded prompts · tracing failures · hit rate · keyword and hybrid search · re-ranking and filters · limits and security</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
+  <tr class="lab"><td class="num">Lab</td><td class="topic">Lab: Retrieval-augmented generation</td><td class="sub">Building a RAG pipeline over TuneFinder's song notes · measuring retrieval</td><td class="links c-lab" colspan="2">Lab sheet: <span class="soon">Soon</span></td></tr>
+  <!-- Part II -->
+  <tr class="part"><th colspan="5">Part II · Building agents</th></tr>
+  <tr id="t6"><td class="num">6</td><td class="topic">Complex tasks</td><td class="sub">What makes a task complex · limits of one prompt · accuracy as tasks grow · splitting into subtasks</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
+  <tr id="t7"><td class="num">7</td><td class="topic">Workflow patterns</td><td class="sub">Systems as graphs: state and transitions · prompt chaining · routing · parallelisation · orchestrator–workers · evaluator–optimiser · plan-and-execute · choosing a pattern</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
+  <tr id="t8"><td class="num">8</td><td class="topic">Tools, the agent loop and MCP</td><td class="sub">Why tools · function calling step by step · how models choose tools · small models and tools · the agent loop and ReAct · designing robust tools · errors, retries and fallbacks · the Model Context Protocol · MCP security</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
+  <tr id="t9"><td class="num">9</td><td class="topic">Workflows or agents?</td><td class="sub">The agent loop as a graph · planning first vs step by step · when to use each · token cost and autonomy · token-budget-aware development</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
+  <tr class="lab"><td class="num">Lab</td><td class="topic">Lab: Agents</td><td class="sub">Building and running an agent with tools</td><td class="links c-lab" colspan="2">Lab sheet: <span class="soon">Soon</span></td></tr>
+  <!-- Part III -->
+  <tr class="part"><th colspan="5">Part III · Running agentic systems</th></tr>
+  <tr id="t10"><td class="num">10</td><td class="topic">Context engineering and memory</td><td class="sub">Where tokens go · prompt caching · compaction · agentic RAG · Agent Skills and progressive disclosure · short- and long-term memory · writing, reading and forgetting · memory vs RAG</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
+  <tr id="t11"><td class="num">11</td><td class="topic">Multiple agents and A2A</td><td class="sub">One agent or several · evidence for and against · topologies · how multi-agent systems fail · design rules · the Agent-to-Agent protocol: agent cards, tasks, risks · MCP vs A2A</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
+  <tr id="t12"><td class="num">12</td><td class="topic">Observability and human oversight</td><td class="sub">Traces and spans · OpenTelemetry · failure signatures · replay · metrics across traces · privacy of traces · where to place a person · pausing and resuming · the cost of asking</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
+  <tr id="t13"><td class="num">13</td><td class="topic">Building a harness</td><td class="sub">What a harness is · the agent–computer interface · a minimal coding-agent harness · tool and context layers · memory across sessions · permissions and sandboxes · checks the harness runs</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
+  <!-- Part IV -->
+  <tr class="part"><th colspan="5">Part IV · Building software with agents</th></tr>
+  <tr id="t14"><td class="num">14</td><td class="topic">Coding agents</td><td class="sub">Measuring coding agents · localise, edit, verify · agent or fixed workflow · context quality · plan before code · instruction files · checks that steer the agent · reviewable pull requests</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
+  <tr id="t15"><td class="num">15</td><td class="topic">The life cycle and specifications</td><td class="sub">The life cycle with agents · what the evidence says · why specs · user stories, EARS, Given/When/Then, ADRs · spec to plan to tasks · spec to tests</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
+  <tr id="t16"><td class="num">16</td><td class="topic">Designing maintainable software</td><td class="sub">Maintainability of agent-written code · design patterns: Singleton, Adapter, Decorator, Observer, publish–subscribe · patterns in the spec · limits</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
+  <tr id="t17"><td class="num">17</td><td class="topic">Safety and guardrails</td><td class="sub">What can go wrong · threat models · prompt injection and the lethal trifecta · limiting what agents can do · guardrail layers · testing safety</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
+  <!-- Part V -->
+  <tr class="part"><th colspan="5">Part V · Quality assurance</th></tr>
+  <tr id="t18"><td class="num">18</td><td class="topic">Software testing</td><td class="sub">Software quality · test scenarios and cases · levels and types · equivalence partitioning and boundary values · coverage · test plans · automation with pytest · test doubles</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
+  <tr class="lab"><td class="num">Lab</td><td class="topic">Lab: Testing with pytest</td><td class="sub">Writing and running tests with pytest</td><td class="links c-lab" colspan="2">Lab sheet: <span class="soon">Soon</span></td></tr>
+  <tr id="t19"><td class="num">19</td><td class="topic">Testing agentic systems</td><td class="sub">Why classic tests break · testing the code around the model · golden sets and graders · LLM judges · trajectory evaluation and pass^k · adversarial evaluation · evals in CI</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
+  <tr id="t20"><td class="num">20</td><td class="topic">Testing with agents</td><td class="sub">Agents that write tests · agents as fuzzers · reviewing AI-written tests · mutation and property-based testing</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
+  <!-- Planned -->
+  <tr class="part"><th colspan="5">Planned</th></tr>
+  <tr id="t21"><td class="num">—</td><td class="topic">Responsible AI</td><td class="sub">Accountability for agent-written code · over-reliance · licence and provenance · regulation</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
+  <tr id="t22"><td class="num">—</td><td class="topic">Case study: computer-use agents</td><td class="sub">Agents that operate graphical interfaces</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
+  </tbody></table></div>
+</section>
+
+<div class="grid" style="margin-bottom:24px">
+  <section class="card"><h2>The running example</h2><p>Most topics return to <strong>TuneFinder</strong>, a music assistant that turns a request such as "something upbeat from the eighties" into a song search and plays the result. It grows from a single model call into a system with retrieval, tools, several agents, monitoring and tests.</p></section>
+  <section id="labs" class="card"><h2>Labs and tools</h2><p>Labs run in Google Colab with small open models (1 billion parameters or fewer) served by Ollama, so no paid API key is needed; the same code runs against hosted models. Libraries include LangChain, LangGraph, Chroma, FastMCP and pytest.</p></section>
+</div>
+
+<section class="card"><h2>Updates</h2><ul><li>1 December 2026: site created with the topic structure.</li></ul></section>
+
+<section id="contact" class="card contact">
+  <h2>Get involved</h2>
+  <p>If you are interested in these topics, feel free to contact me. I am always looking for collaborators who can contribute, suggest new topics and edit the materials.</p>
+  <div class="actions"><a class="pill" href="mailto:a.ghosh.1@bham.ac.uk">Email me</a><a class="pill" href="https://abhirupju.github.io/">Homepage</a></div>
+</section>
+
+</main>
+<footer>© 2026 Abhirup Ghosh · Licence to be confirmed</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme');
+  function apply(t) {
+    root.setAttribute('data-theme', t);
+    btn.textContent = t === 'dark' ? '☀ Day' : '☾ Night';
+    try { localStorage.setItem('ase-theme', t); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('ase-theme'); } catch (e) {}
+  apply(saved || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  btn.addEventListener('click', function () { apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
+})();
+
+(function () {
+  var table = document.getElementById('toc'), chips = document.querySelectorAll('.chip[data-col]');
+  function sync() {
+    var hidden = { slides: table.classList.contains('hide-slides'), notes: table.classList.contains('hide-notes') };
+    var span = (hidden.slides ? 0 : 1) + (hidden.notes ? 0 : 1);
+    table.querySelectorAll('.c-lab').forEach(function (td) { td.colSpan = Math.max(span, 1); });
+  }
+  function set(col, show) {
+    table.classList.toggle('hide-' + col, !show);
+    document.querySelector('.chip[data-col="' + col + '"]').setAttribute('aria-pressed', show ? 'true' : 'false');
+    sync();
+  }
+  chips.forEach(function (c) { c.addEventListener('click', function () { set(c.dataset.col, c.getAttribute('aria-pressed') !== 'true'); }); });
+  if (window.matchMedia && matchMedia('(max-width: 700px)').matches) set('sub', false);
+})();
+</script>
+</body>
+</html>
