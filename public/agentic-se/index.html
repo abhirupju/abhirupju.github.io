@@ -30,6 +30,7 @@
   #theme { margin-left:auto; }
   main { max-width:1120px; margin:0 auto; padding:28px 16px 64px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:28px; margin-bottom:24px; }
+  .hero p { max-width:none; }
   .hero { background:linear-gradient(135deg, var(--accent-soft), var(--card) 70%); }
   h1 { font-size:40px; line-height:1.15; margin:0 0 14px; letter-spacing:-0.02em; }
   h2 { font-size:20px; margin:0 0 12px; }
@@ -58,6 +59,7 @@
     td.topic { width:auto; }
     td.num, th.c-num { width:28px; padding-right:4px; }
   }
+  .res { padding-left:20px; max-width:none; } .res li { margin-bottom:8px; }
   .contact { text-align:center; } .contact p { margin-left:auto; margin-right:auto; }
   .contact .actions { display:flex; gap:10px; justify-content:center; margin-top:16px; }
   footer { text-align:center; color:var(--muted); font-size:13px; padding:8px 16px 40px; }
@@ -67,7 +69,7 @@
 <body>
 <nav class="top"><div class="in">
   <a class="home" href="https://abhirupju.github.io/">Abhirup Ghosh</a>
-  <div class="links"><a href="#about">About</a><a href="#contents">Contents</a><a href="#labs">Labs</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#about">About</a><a href="#contents">Contents</a><a href="#resources">Resources</a><a href="#contact">Contact</a></div>
   <button id="theme" class="pill" type="button" aria-label="Switch between day and night mode">Night</button>
 </div></nav>
 
@@ -98,7 +100,7 @@
   <tr id="t4"><td class="num">4</td><td class="topic">Prompt engineering</td><td class="sub">Instructions, roles and system prompts · zero-shot and few-shot · chain of thought and its cost · self-consistency and self-checking · decomposition and chaining · prompt optimisation and DSPy · background context · structured output and constrained decoding</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
   <tr class="lab"><td class="num">Lab</td><td class="topic">Lab: Setting up Ollama and prompt engineering</td><td class="sub">Running a small open model with Ollama in Colab · prompt engineering in practice</td><td class="links c-lab" colspan="2">Lab sheet: <span class="soon">Soon</span></td></tr>
   <tr id="t5"><td class="num">5</td><td class="topic">Retrieval-augmented generation</td><td class="sub">Why retrieval · chunking · embeddings and similarity · storing and searching · grounded prompts · tracing failures · hit rate · keyword and hybrid search · re-ranking and filters · limits and security</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
-  <tr class="lab"><td class="num">Lab</td><td class="topic">Lab: Retrieval-augmented generation</td><td class="sub">Building a RAG pipeline over TuneFinder's song notes · measuring retrieval</td><td class="links c-lab" colspan="2">Lab sheet: <span class="soon">Soon</span></td></tr>
+  <tr class="lab"><td class="num">Lab</td><td class="topic">Lab: Retrieval-augmented generation</td><td class="sub">Building a RAG pipeline over a song catalogue · measuring retrieval</td><td class="links c-lab" colspan="2">Lab sheet: <span class="soon">Soon</span></td></tr>
   <!-- Part II -->
   <tr class="part"><th colspan="5">Part II · Building agents</th></tr>
   <tr id="t6"><td class="num">6</td><td class="topic">Complex tasks</td><td class="sub">What makes a task complex · limits of one prompt · accuracy as tasks grow · splitting into subtasks</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
@@ -126,15 +128,22 @@
   <tr id="t20"><td class="num">20</td><td class="topic">Testing with agents</td><td class="sub">Agents that write tests · agents as fuzzers · reviewing AI-written tests · mutation and property-based testing</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
   <!-- Planned -->
   <tr class="part"><th colspan="5">Planned</th></tr>
-  <tr id="t21"><td class="num">—</td><td class="topic">Responsible AI</td><td class="sub">Accountability for agent-written code · over-reliance · licence and provenance · regulation</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
-  <tr id="t22"><td class="num">—</td><td class="topic">Case study: computer-use agents</td><td class="sub">Agents that operate graphical interfaces</td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
+  <tr id="t21"><td class="num">21</td><td class="topic">Responsible AI</td><td class="sub"></td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
+  <tr id="t22"><td class="num">22</td><td class="topic">Case study: computer-use agents</td><td class="sub"></td><td class="links c-slides"><span class="soon">Soon</span></td><td class="links c-notes"><span class="soon">Soon</span></td></tr>
   </tbody></table></div>
 </section>
 
-<div class="grid" style="margin-bottom:24px">
-  <section class="card"><h2>The running example</h2><p>Most topics return to <strong>TuneFinder</strong>, a music assistant that turns a request such as "something upbeat from the eighties" into a song search and plays the result. It grows from a single model call into a system with retrieval, tools, several agents, monitoring and tests.</p></section>
-  <section id="labs" class="card"><h2>Labs and tools</h2><p>Labs run in Google Colab with small open models (1 billion parameters or fewer) served by Ollama, so no paid API key is needed; the same code runs against hosted models. Libraries include LangChain, LangGraph, Chroma, FastMCP and pytest.</p></section>
-</div>
+<section id="resources" class="card">
+  <h2>Useful courses and material elsewhere</h2>
+  <p class="muted">Other open courses and books on agents that informed this material.</p>
+  <ul class="res">
+    <li><a href="https://cs329z.stanford.edu/">CS329Z: Engineering AI Agents</a> · Stanford University, Fall 2026. Building and optimising agentic systems.</li>
+    <li><a href="https://www.cmu-agents.com/">11-768: AI Agents</a> · Carnegie Mellon University, Fall 2026. Tool use, long context, memory and skills, planning, coding and computer-use agents, safety, orchestration.</li>
+    <li><a href="https://themodernsoftware.dev/">CS146S: The Modern Software Developer</a> · Stanford University, Fall 2026. Software development with AI coding agents.</li>
+    <li><a href="https://web.stanford.edu/class/cs329t/">CS329T: Trustworthy Machine Learning — Large Language Models &amp; Applications</a> · Stanford University, Fall 2025. Building and evaluating agentic AI applications.</li>
+    <li><a href="https://link.springer.com/doi/10.1007/978-3-032-01402-3">Agentic Design Patterns</a> · book by Antonio Gulli (Springer). A hands-on guide to common agent patterns.</li>
+  </ul>
+</section>
 
 <section class="card"><h2>Updates</h2><ul><li>1 December 2026: site created with the topic structure.</li></ul></section>
 
